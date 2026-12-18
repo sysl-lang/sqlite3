@@ -105,7 +105,7 @@ c const
 // `errmsg` answers "out of memory" when it is handed a null connection, which is SQLite's own
 // arrangement and is what makes the failing path of `open` safe to write without a null check: an
 // open that failed for want of memory is the one case where there is no handle to ask.
-extern "sqlite3_open_v2" open(path: *u8, db: **Sqlite3, flags: int, vfs: *u8) -> int
+extern "sqlite3_open_v2" open(path: *const u8, db: **Sqlite3, flags: int, vfs: *const u8) -> int
 extern "sqlite3_close" close(db: *Sqlite3) -> int
 extern "sqlite3_errmsg" errmsg(db: *Sqlite3) -> *u8
 
@@ -129,12 +129,12 @@ extern "sqlite3_get_autocommit" get_autocommit(db: *Sqlite3) -> int
 // Whether this SQLite was built with a named option -- `"ENABLE_FTS5"`, `"THREADSAFE=1"`. The
 // `SQLITE_` prefix is optional and both spellings answer the same thing, which `tests.sysl` checks
 // rather than takes on trust.
-extern "sqlite3_compileoption_used" compileoption_used(name: *u8) -> int
+extern "sqlite3_compileoption_used" compileoption_used(name: *const u8) -> int
 
 // Compiling a statement, running it, and releasing it. `prepare`'s last parameter is where SQLite
 // writes a pointer to whatever text is left over, which is the only way to reach the second statement
 // in one string.
-extern "sqlite3_prepare_v2" prepare(db: *Sqlite3, sql: *u8, n: int, stmt: **Stmt, tail: **u8) -> int
+extern "sqlite3_prepare_v2" prepare(db: *Sqlite3, sql: *const u8, n: int, stmt: **Stmt, tail: **u8) -> int
 extern "sqlite3_step" step(stmt: *Stmt) -> int
 extern "sqlite3_finalize" finalize(stmt: *Stmt) -> int
 extern "sqlite3_reset" reset(stmt: *Stmt) -> int
@@ -177,5 +177,5 @@ extern "sqlite3_clear_bindings" clear_bindings(stmt: *Stmt) -> int
 // The two below are `shim.c`, not SQLite -- see that file for why `SQLITE_TRANSIENT` cannot be
 // spelled here at all. They are the only things in the whole binding that C has to do on sysl's
 // behalf, and they are the two that hand SQLite bytes it has to keep.
-extern "sysl_sqlite_bind_text" bind_text(stmt: *Stmt, index: int, value: *u8) -> int
-extern "sysl_sqlite_bind_blob" bind_blob(stmt: *Stmt, index: int, value: *u8, n: int) -> int
+extern "sysl_sqlite_bind_text" bind_text(stmt: *Stmt, index: int, value: *const u8) -> int
+extern "sysl_sqlite_bind_blob" bind_blob(stmt: *Stmt, index: int, value: *const u8, n: int) -> int

@@ -33,12 +33,12 @@ Name it in your project's `sysl.hocon` and `sysl build` fetches it:
 
 ```hocon
 dependencies {
-  sqlite3 { git = "github.com/sysl-lang/sqlite3", version = "0.7.1" }
+  sqlite3 { git = "github.com/sysl-lang/sqlite3", version = "0.7.2" }
 }
 ```
 
 The coordinate is an identity rather than a URL, so it carries no `https://`, and `version` is the
-tag `v0.7.1` here. Note that it names the **package**, `sqlite3`, while the module you import is
+tag `v0.7.2` here. Note that it names the **package**, `sqlite3`, while the module you import is
 `sh.sysl.sqlite` — those are deliberately different things.
 
 Or build the package into an artifact once, then compile against it:
@@ -82,7 +82,8 @@ pkg-config or a prefix you built yourself. A **bare** `--include-path` does not,
 check asks what a build says it has rather than what it might happen to find, so that a declaration
 cannot be satisfied by accident on one machine and go unenforced on the next.
 
-**Needs sysl 0.0.56**, which is where a package gained the ability to name its library.
+**Needs sysl 0.21.0**, whose const-correct pointers the externs now match: every input SQLite only
+reads (`const char *`, `const void *`) is a `*const u8`.
 
 A program reaching this package through a **`.syslib`** needs none of this: an artifact carries the
 compiled shim, so `sysl run yourprogram.sysl --lib /tmp/sqlite.syslib` wants no header and no flag.
