@@ -107,7 +107,7 @@ c const
 // open that failed for want of memory is the one case where there is no handle to ask.
 extern "sqlite3_open_v2" open(path: *const u8, db: **Sqlite3, flags: int, vfs: *const u8) -> int
 extern "sqlite3_close" close(db: *Sqlite3) -> int
-extern "sqlite3_errmsg" errmsg(db: *Sqlite3) -> *u8
+extern "sqlite3_errmsg" errmsg(db: *Sqlite3) -> *const u8
 
 // What the connection itself has to say afterwards: the key the last insert was given, how many rows
 // the last statement touched, how long to wait on a lock before giving up, and whether a transaction
@@ -134,7 +134,7 @@ extern "sqlite3_compileoption_used" compileoption_used(name: *const u8) -> int
 // Compiling a statement, running it, and releasing it. `prepare`'s last parameter is where SQLite
 // writes a pointer to whatever text is left over, which is the only way to reach the second statement
 // in one string.
-extern "sqlite3_prepare_v2" prepare(db: *Sqlite3, sql: *const u8, n: int, stmt: **Stmt, tail: **u8) -> int
+extern "sqlite3_prepare_v2" prepare(db: *Sqlite3, sql: *const u8, n: int, stmt: **Stmt, tail: **const u8) -> int
 extern "sqlite3_step" step(stmt: *Stmt) -> int
 extern "sqlite3_finalize" finalize(stmt: *Stmt) -> int
 extern "sqlite3_reset" reset(stmt: *Stmt) -> int
@@ -156,11 +156,11 @@ extern "sqlite3_column_type" column_type(stmt: *Stmt, col: int) -> int
 extern "sqlite3_column_int" column_int(stmt: *Stmt, col: int) -> int
 extern "sqlite3_column_int64" column_int64(stmt: *Stmt, col: int) -> long
 extern "sqlite3_column_double" column_double(stmt: *Stmt, col: int) -> real
-extern "sqlite3_column_text" column_text(stmt: *Stmt, col: int) -> *u8
-extern "sqlite3_column_blob" column_blob(stmt: *Stmt, col: int) -> *u8
+extern "sqlite3_column_text" column_text(stmt: *Stmt, col: int) -> *const u8
+extern "sqlite3_column_blob" column_blob(stmt: *Stmt, col: int) -> *const u8
 extern "sqlite3_column_bytes" column_bytes(stmt: *Stmt, col: int) -> int
-extern "sqlite3_column_name" column_name(stmt: *Stmt, col: int) -> *u8
-extern "sqlite3_column_decltype" column_decltype(stmt: *Stmt, col: int) -> *u8
+extern "sqlite3_column_name" column_name(stmt: *Stmt, col: int) -> *const u8
+extern "sqlite3_column_decltype" column_decltype(stmt: *Stmt, col: int) -> *const u8
 
 // Binding a parameter. SQLite numbers them from 1.
 //

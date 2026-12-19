@@ -565,7 +565,7 @@ struct Statements
     // The copy SQLite's tail pointer points into. Held so that it outlives every statement compiled
     // out of it -- see `Db.statements`.
     text: CString
-    at: *u8
+    at: *const u8
     fail: Option[Error]
     done: bool
 
@@ -584,7 +584,7 @@ struct Statements
                 return None
 
             var stmt: *c.Stmt
-            var rest: *u8
+            var rest: *const u8
 
             val code = c.prepare(self.db.handle, self.at, -1, &stmt, &rest)
 
